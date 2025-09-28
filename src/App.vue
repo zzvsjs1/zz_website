@@ -1,85 +1,45 @@
 <script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
+import Toast from 'primevue/toast';
+import NavBar from './components/NavBar.vue';
+import HomeView from './views/HomeView.vue';
+import AboutView from './views/AboutView.vue';
+import ProjectsView from './views/ProjectsView.vue';
+import ContactView from './views/ContactView.vue';
+import { onMounted } from 'vue';
+import AOS from 'aos';
+
+onMounted(() => {
+  AOS.init({
+    duration: 800,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 0,
+    anchorPlacement: 'top-center',
+  });
+});
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
-      </nav>
-    </div>
-  </header>
-
-  <RouterView />
+  <div class="relative min-h-screen bg-gray-50 text-gray-900">
+    <div class="site-background" aria-hidden="true"></div>
+    <NavBar />
+    <main class="relative z-10 max-w-6xl mx-auto px-4">
+      <section id="home" class="page-section snap-section py-10 md:py-14" data-aos="fade-up">
+        <HomeView />
+      </section>
+      <section id="about" class="page-section snap-section py-10 md:py-14" data-aos="fade-up" data-aos-delay="100">
+        <AboutView />
+      </section>
+      <section id="projects" class="page-section snap-section py-10 md:py-14" data-aos="fade-up" data-aos-delay="150">
+        <ProjectsView />
+      </section>
+      <section id="contact" class="page-section snap-section py-10 md:py-14" data-aos="fade-up" data-aos-delay="200">
+        <ContactView />
+      </section>
+    </main>
+    <Toast />
+  </div>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
-  max-height: 100vh;
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-nav {
-  width: 100%;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 2rem;
-}
-
-nav a.router-link-exact-active {
-  color: var(--color-text);
-}
-
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
-}
-
-nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
-}
-
-nav a:first-of-type {
-  border: 0;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
-
-    padding: 1rem 0;
-    margin-top: 1rem;
-  }
-}
 </style>
