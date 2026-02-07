@@ -10,20 +10,21 @@ import AOS from 'aos';
 
 onMounted(() => {
   AOS.init({
-    duration: 800,
-    easing: 'ease-out-cubic',
+    duration: 900,
+    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
     once: true,
-    offset: 0,
+    offset: 40,
+    disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     anchorPlacement: 'top-center',
   });
 });
 </script>
 
 <template>
-  <div class="relative min-h-screen bg-gray-50 text-gray-900">
+  <div class="relative min-h-screen">
     <div class="site-background" aria-hidden="true"></div>
     <NavBar />
-    <main class="relative z-10 max-w-6xl mx-auto px-4">
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <section id="home" class="page-section snap-section py-10 md:py-14" data-aos="fade-up">
         <HomeView />
       </section>

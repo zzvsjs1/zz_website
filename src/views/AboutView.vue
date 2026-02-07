@@ -42,9 +42,9 @@ const education = [
 
 <template>
   <section class="space-y-10">
-    <header class="text-center" data-aos="fade-up">
+    <header class="text-left" data-aos="fade-up">
       <h1 class="text-3xl md:text-4xl font-bold tracking-tight">About Me</h1>
-      <p class="mt-3 text-gray-600 max-w-2xl mx-auto">Brief professional summary. Replace this with 3–4 sentences that highlight your strengths, domains, and job goals.</p>
+      <p class="mt-3 text-muted max-w-2xl">Brief professional summary. Replace this with 3–4 sentences that highlight your strengths, domains, and job goals.</p>
     </header>
 
     <div class="grid md:grid-cols-3 gap-6">
@@ -53,13 +53,13 @@ const education = [
         <template #content>
           <div class="space-y-6">
             <div v-for="(exp, i) in experiences" :key="i" class="relative pl-6 group" :data-aos="'fade-up'" :data-aos-delay="String(100 + i * 100)">
-              <div class="absolute left-0 top-1.5 size-2 rounded-full bg-sky-500 group-hover:scale-125 transition"></div>
+              <div class="absolute left-0 top-1.5 size-2 rounded-full bg-[#ec576b] group-hover:scale-125 transition"></div>
               <div class="flex flex-wrap items-baseline gap-2">
                 <h3 class="font-semibold">{{ exp.role }}</h3>
-                <span class="text-gray-500">@ {{ exp.company }}</span>
+                <span class="text-muted">@ {{ exp.company }}</span>
                 <Tag :value="exp.period" severity="secondary" rounded></Tag>
               </div>
-              <ul class="list-disc ms-4 mt-2 text-gray-700 space-y-1">
+              <ul class="list-disc ms-4 mt-2 text-muted space-y-1">
                 <li v-for="(b, j) in exp.bullets" :key="j">{{ b }}</li>
               </ul>
             </div>
@@ -71,15 +71,15 @@ const education = [
         <template #title>Skills</template>
         <template #content>
           <div class="flex flex-wrap gap-2">
-            <Chip v-for="(s, idx) in skills" :key="s" :label="s" class="bg-gray-100 hover:-translate-y-0.5 transition-transform" :data-aos="'zoom-in'" :data-aos-delay="String(200 + (idx % 6) * 50)" />
+            <Chip v-for="(s, idx) in skills" :key="s" :label="s" class="hover:-translate-y-0.5 transition-transform" :data-aos="'zoom-in'" :data-aos-delay="String(200 + (idx % 6) * 50)" />
           </div>
           <Divider class="my-5" />
           <h3 class="font-semibold mb-2">Education</h3>
           <div class="space-y-3">
-            <div v-for="(ed, i) in education" :key="i" class="p-3 rounded-lg border border-gray-200" :data-aos="'fade-up'" :data-aos-delay="String(250 + i * 100)">
+            <div v-for="(ed, i) in education" :key="i" class="p-3 rounded-lg border border-line bg-white/60" :data-aos="'fade-up'" :data-aos-delay="String(250 + i * 100)">
               <div class="font-medium">{{ ed.school }}</div>
-              <div class="text-gray-600">{{ ed.degree }}</div>
-              <div class="text-gray-500 text-sm">{{ ed.year }}</div>
+              <div class="text-muted">{{ ed.degree }}</div>
+              <div class="text-muted text-sm">{{ ed.year }}</div>
             </div>
           </div>
         </template>

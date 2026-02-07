@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import Button from 'primevue/button';
-import Menubar from 'primevue/menubar';
+import Menu from 'primevue/menu';
 import { Icon } from '@iconify/vue';
 
 interface NavItem { label: string; icon: string; id: string }
@@ -15,13 +15,32 @@ const items = computed<NavItem[]>(() => [
 ]);
 
 const activeId = ref<string>('home');
+const mobileMenu = ref<any>(null);
 
 function scrollToId(id: string) {
   const el = document.getElementById(id);
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    history.replaceState(null, '', `#${id}`);
-  }
+  if (!el) return;
+  const nav = document.querySelector<HTMLElement>('.site-nav');
+  const navOffset = nav?.offsetHeight ?? 0;
+  const targetTop = Math.max(0, el.getBoundingClientRect().top + window.scrollY - navOffset);
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: targetTop, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  history.replaceState(null, '', `#${id}`);
+}
+
+const mobileItems = computed(() =>
+  items.value.map(item => ({
+    label: item.label,
+    icon: item.icon,
+    command: () => {
+      scrollToId(item.id);
+      mobileMenu.value?.hide();
+    },
+  }))
+);
+
+function toggleMobileMenu(event: Event) {
+  mobileMenu.value?.toggle(event);
 }
 
 let observer: IntersectionObserver | null = null;
@@ -45,18 +64,18 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    class="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-black/50 shadow-sm"
+    class="site-nav sticky top-0 z-50 backdrop-blur bg-white/75 border-b border-line shadow-[0_10px_30px_rgba(0,0,0,0.18)]"
   >
-    <div class="max-w-6xl mx-auto px-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <!-- Brand -->
         <div class="flex items-center gap-2 select-none cursor-pointer" @click="scrollToId('home')">
           <span
-            class="inline-flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 via-amber-500 to-pink-500 text-white shadow-lg"
+            class="inline-flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-[#ec576b] via-[#4ec5c1] to-[#e5e338] text-ink shadow-lg"
           >
             <Icon icon="mdi:briefcase-outline" width="20" height="20" />
           </span>
-          <span class="font-semibold text-lg">Your Name</span>
+          <span class="font-semibold text-lg text-ink font-display">Your Name</span>
         </div>
 
         <!-- Desktop nav -->
@@ -68,24 +87,25 @@ onBeforeUnmount(() => {
             rounded
             size="small"
             :label="item.label"
-            :severity="activeId === item.id ? 'primary' : undefined"
+            class="nav-link"
+            :class="{ 'nav-link-active': activeId === item.id }"
             @click="scrollToId(item.id)"
           />
         </nav>
 
         <!-- Mobile menu -->
-        <div class="md:hidden">
-          <Menubar :model="items.map(i => ({ label: i.label, icon: i.icon, command: () => scrollToId(i.id) }))" class="border-0 bg-transparent">
-            <template #itemicon="{ item }">
-              <Icon :icon="(item as any).icon" width="18" height="18" />
-            </template>
+        <div class="md:hidden flex items-center">
+          <Button text rounded aria-label="Open navigation" @click="toggleMobileMenu">
+            <Icon icon="mdi:menu" width="20" height="20" />
+          </Button>
+          <Menu ref="mobileMenu" :model="mobileItems" popup class="border-0 shadow-lg">
             <template #item="{ item, props }">
-              <a v-bind="props.action" class="flex items-center gap-2" @click.prevent="(item as any).command?.()">
+              <a v-bind="props.action" class="flex items-center gap-2 text-ink" @click.prevent="(item as any).command?.()">
                 <Icon :icon="(item as any).icon" width="18" height="18" />
                 {{ (item as any).label }}
               </a>
             </template>
-          </Menubar>
+          </Menu>
         </div>
       </div>
     </div>
@@ -93,4 +113,17 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.nav-link {
+  color: var(--ink) !important;
+  border-color: transparent !important;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.nav-link:hover {
+  background: rgba(236, 87, 107, 0.12);
+}
+.nav-link-active {
+  background: rgba(78, 197, 193, 0.2);
+  color: var(--ink) !important;
+}
 </style>

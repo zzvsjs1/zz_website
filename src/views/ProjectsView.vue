@@ -39,21 +39,21 @@ function openLink(url?: string) {
 
 <template>
   <section class="space-y-8">
-    <header class="text-center" data-aos="fade-up">
+    <header class="text-left" data-aos="fade-up">
       <h1 class="text-3xl md:text-4xl font-bold tracking-tight">Projects</h1>
-      <p class="mt-3 text-gray-600 max-w-2xl mx-auto">A selection of recent work. Replace links and descriptions with your own projects, repos, and case studies.</p>
+      <p class="mt-3 text-muted max-w-2xl">A selection of recent work. Replace links and descriptions with your own projects, repos, and case studies.</p>
     </header>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <Card v-for="(p, idx) in projects" :key="p.title" class="group hover:shadow-xl transition-transform hover:-translate-y-1" :data-aos="'fade-up'" :data-aos-delay="String(idx * 100)">
+      <Card v-for="(p, idx) in projects" :key="p.title" class="group card-hover" :data-aos="'fade-up'" :data-aos-delay="String(idx * 100)">
         <template #title>
           <div class="flex items-start justify-between gap-3">
             <span>{{ p.title }}</span>
-            <Icon icon="mdi:folder-star" class="text-sky-500" width="22" height="22" />
+            <Icon icon="mdi:folder-star" class="text-[#4ec5c1]" width="22" height="22" />
           </div>
         </template>
         <template #content>
-          <p class="text-gray-700">{{ p.description }}</p>
+          <p class="text-muted">{{ p.description }}</p>
           <div class="mt-4 flex flex-wrap gap-2">
             <Tag v-for="t in p.tags" :key="t" :value="t" rounded></Tag>
           </div>
